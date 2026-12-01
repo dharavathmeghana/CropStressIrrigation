@@ -1,0 +1,105 @@
+4. What if you cannot obtain real weather data?
+That's completely fine.
+
+You can still complete a meaningful initial project using your existing features.
+
+Your available features already include soil moisture, soil temperature, air temperature, soil type, nutrients and crop category.
+
+You can explicitly mention in your project documentation:
+
+"Rainfall and humidity data were not available in the original dataset. Therefore, the initial crop-stress prediction model was developed using the available soil, temperature, nutrient and crop-related parameters."
+
+This is much better than presenting fabricated data as real observations.
+
+One more distinction: SMOTE generates synthetic training samples to address class imbalance. That is different from inventing rainfall and humidity measurements. You can use SMOTE appropriately without pretending that you have additional real-world weather observations.
+-----------------------------------------------------------------------------------------
+After training the Random Forest classifier, I used its predicted class probabilities to calculate a continuous crop-stress risk score. Next, I calculated the water-deficit score using the current soil moisture and the dry moisture threshold available in the dataset. I combined these two measurements to calculate an irrigation priority score. Finally, I sorted the fields in descending order of priority to identify which fields should receive irrigation attention first. Therefore, the classification model identifies crop-stress risk, while the ranking system converts the predictions into actionable field-level irrigation priorities.
+----------------------------------------------------------------------------------------
+
+
+{
+    "location_id": "F10034",
+    "soil_type": "Peaty",
+    "bulk_density": 1.3,
+    "organic_matter_pct": 2.5,
+    "cation_exchange_capacity": 15,
+    "salinity_ec": 0.5,
+    "buffering_capacity": 10,
+    "soil_ph": 6.5,
+    "soil_moisture_pct": 20,
+    "soil_temp_c": 25,
+    "air_temp_c": 30,
+    "light_intensity_par": 500,
+    "moisture_regime": "dry",
+    "thermal_regime": "optimal",
+    "nitrogen_ppm": 40,
+    "phosphorus_ppm": 20,
+    "potassium_ppm": 30,
+    "nutrient_balance": "optimal",
+    "plant_category": "vegetable",
+    "moisture_limit_dry": 30,
+    "moisture_limit_wet": 60,
+    "ph_stress_flag": 0
+}
+
+-----rank fields:---------
+{
+  "fields": [
+    {
+      "location_id": "Field_101",
+      "soil_type": "Loamy",
+      "bulk_density": 1.3,
+      "organic_matter_pct": 2.5,
+      "cation_exchange_capacity": 15,
+      "salinity_ec": 0.5,
+      "buffering_capacity": 10,
+      "soil_ph": 6.5,
+      "soil_moisture_pct": 20,
+      "soil_temp_c": 25,
+      "air_temp_c": 30,
+      "light_intensity_par": 500,
+      "moisture_regime": "optimal",
+      "thermal_regime": "cold",
+      "nitrogen_ppm": 40,
+      "phosphorus_ppm": 20,
+      "potassium_ppm": 30,
+      "nutrient_balance": "deficient",
+      "plant_category": "legume",
+      "moisture_limit_dry": 30,
+      "moisture_limit_wet": 60,
+      "ph_stress_flag": 0
+    },
+    {
+      "location_id": "Field_102",
+      "soil_type": "Silty",
+      "bulk_density": 1.4,
+      "organic_matter_pct": 2.2,
+      "cation_exchange_capacity": 16,
+      "salinity_ec": 0.6,
+      "buffering_capacity": 11,
+      "soil_ph": 6.8,
+      "soil_moisture_pct": 15,
+      "soil_temp_c": 27,
+      "air_temp_c": 32,
+      "light_intensity_par": 550,
+      "moisture_regime": "dry",
+      "thermal_regime": "optimal",
+      "nitrogen_ppm": 35,
+      "phosphorus_ppm": 18,
+      "potassium_ppm": 28,
+      "nutrient_balance": "optimal",
+      "plant_category": "vegetable",
+      "moisture_limit_dry": 30,
+      "moisture_limit_wet": 60,
+      "ph_stress_flag": 1
+    }
+  ]
+}
+--------------------------
+.SDC-
+authtoken--->
+ngrok config add-authtoken 3MKOeyxe6e6MjQx3JdOWO5wtkxh_3SxokSEkW1qHBK2JyTVwK
+
+
+ngrok forwaded port:
+https://choosing-common-padlock.ngrok-free.dev
